@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Diwali!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #FFD700;
+            --secondary-gold: #DAA520;
+            --deep-orange: #d44900;
+            --light-cream: #fffaf0;
+            --dark-text: #333;
+            --soft-grey: #6a6a6a;
+            --whatsapp-green: #25D366;
+            --whatsapp-green-hover: #1DA851;
+            --copy-blue: #00bcd4;
+            --copy-blue-hover: #00acc1;
+        }
+
+        body {
+            font-family: 'Merriweather', serif; /* A more traditional and elegant font */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(to bottom, #fde9c4, #fad489); /* Richer golden gradient */
+            color: var(--dark-text);
+            text-align: center;
+            padding: 20px;
+            overflow: hidden; /* Prevent scroll from fireworks */
+            position: relative; /* For fireworks */
+        }
+        .container {
+            background-color: rgba(255, 255, 255, 0.95); /* Slightly more opaque white */
+            padding: 40px; /* Increased padding */
+            border-radius: 20px; /* More rounded corners */
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25), 0 0 30px var(--primary-gold), inset 0 0 15px rgba(255, 255, 255, 0.7); /* Deeper shadow, gold glow, and inner highlight */
+            max-width: 600px; /* Slightly wider container */
+            width: 100%;
+            border: 4px solid var(--primary-gold); /* Thicker golden border */
+            position: relative;
+            z-index: 10; /* Ensure container is above fireworks */
+            backdrop-filter: blur(3px); /* Slightly blur background behind container */
+        }
+        img {
+            max-width: 85%; /* Slightly smaller for more border/padding */
+            height: auto;
+            border-radius: 15px; /* More rounded image corners */
+            margin-bottom: 30px; /* More space below image */
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+            border: 3px solid var(--secondary-gold); /* Thicker secondary gold border for image */
+        }
+        h1 {
+            font-family: 'Dancing Script', cursive; /* Elegant, festive font for greeting */
+            color: var(--deep-orange);
+            font-size: 3.2em; /* Much larger greeting */
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.15), 0 0 10px rgba(255, 215, 0, 0.6); /* Enhanced shadow with gold glow */
+        }
+        p {
+            color: var(--soft-grey);
+            margin-bottom: 30px;
+            font-size: 1.2em; /* Slightly larger paragraph text */
+            line-height: 1.6;
+        }
+        input[type="text"] {
+            width: calc(100% - 24px); /* Adjust for new padding */
+            padding: 14px; /* More padding */
+            margin-bottom: 20px;
+            border: 2px solid var(--secondary-gold); /* Gold border for input */
+            border-radius: 10px; /* More rounded input */
+            font-size: 18px; /* Larger font in input */
+            background-color: var(--light-cream);
+            color: var(--dark-text);
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1); /* Inner shadow for depth */
+            transition: border-color 0.3s ease;
+        }
+        input[type="text"]:focus {
+            border-color: var(--deep-orange); /* Highlight on focus */
+            outline: none;
+        }
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px; /* More space between buttons */
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        button {
+            background-color: var(--deep-orange); /* Orange button */
+            color: white;
+            padding: 16px 30px; /* Larger padding for buttons */
+            border: none;
+            border-radius: 10px; /* More rounded buttons */
+            cursor: pointer;
+            font-size: 18px; /* Larger font in buttons */
+            transition: background-color 0.3s ease, transform 0.2s, box-shadow 0.3s ease;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2); /* Deeper shadow */
+            flex-grow: 1;
+            max-width: 220px; /* Slightly wider max-width */
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #c73d00; /* Darker orange on hover */
+            transform: translateY(-3px); /* More pronounced lift */
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3); /* Deeper shadow on hover */
+        }
+        #whatsappShareButton {
+            background-color: var(--whatsapp-green);
+        }
+        #whatsappShareButton:hover {
+            background-color: var(--whatsapp-green-hover);
+        }
+
+        #shareLinkContainer {
+            margin-top: 30px;
+            padding: 25px; /* More padding */
+            background-color: #fffde7; /* Lighter cream */
+            border: 2px solid var(--primary-gold); /* Thicker gold border */
+            border-radius: 12px;
+            display: none;
+            box-shadow: inset 0 0 10px rgba(255, 215, 0, 0.3); /* Inner glow */
+        }
+        #shareLinkInput {
+            width: calc(100% - 24px);
+            padding: 14px;
+            border: 2px solid var(--secondary-gold);
+            border-radius: 10px;
+            font-size: 17px;
+            cursor: copy;
+            background-color: #fefefe;
+            color: var(--dark-text);
+            margin-bottom: 18px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+        #copyButton {
+            background-color: var(--copy-blue);
+        }
+        #copyButton:hover {
+            background-color: var(--copy-blue-hover);
+        }
+
+        /* --- Fireworks styles START (unchanged) --- */
+        .firework-launcher {
+            position: absolute;
+            width: 5px;
+            height: 50px;
+            background-color: transparent;
+            bottom: 0;
+            transform: translateX(-50%);
+            animation: launch 1s ease-out forwards;
+            opacity: 0;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        @keyframes launch {
+            0% { transform: translateY(0) translateX(-50%); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-80vh) translateX(-50%); opacity: 0; }
+        }
+
+        .firework-explosion {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: explode 0.8s ease-out forwards;
+            opacity: 0;
+            z-index: 6;
+            pointer-events: none;
+        }
+
+        @keyframes explode {
+            0% { width: 0; height: 0; opacity: 0; }
+            20% { opacity: 1; }
+            100% { width: 100px; height: 100px; opacity: 0; filter: blur(5px); }
+        }
+        /* --- Fireworks styles END --- */
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+                border-radius: 15px;
+            }
+            h1 {
+                font-size: 2.5em;
+            }
+            p {
+                font-size: 1em;
+            }
+            input[type="text"], button {
+                font-size: 16px;
+                padding: 12px;
+            }
+            .button-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+            button {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img id="laxmiGif" src="Laxmi.gif" alt="Laxmi Mata GIF">
+        
+        <h1 id="greetingMessage"></h1>
+
+        <div id="initialInput">
+            <p>अपनी शुभकामना भेजने के लिए, कृपया अपना शुभ नाम दर्ज करें:</p>
+            <input type="text" id="userName" placeholder="आपका नाम">
+            <div class="button-group">
+                <button onclick="generateLink()">शुभकामना लिंक बनाएं</button>
+            </div>
+        </div>
+
+        <div id="shareLinkContainer">
+            <p>यह लिंक कॉपी करें या सीधे WhatsApp पर शेयर करें:</p>
+            <input type="text" id="shareLinkInput" readonly>
+            <div class="button-group">
+                <button id="copyButton" onclick="copyLink()">लिंक कॉपी करें</button>
+                <button id="whatsappShareButton" onclick="shareOnWhatsApp()">WhatsApp पर शेयर करें</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let generatedShareLink = ''; // To store the generated link globally
+        const fireworkColors = ['#FF4500', '#FFD700', '#00FF7F', '#1E90FF', '#FF69B4', '#DAA520', '#EE82EE', '#ADFF2F']; // More colors
+
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const senderName = urlParams.get('from');
+            const greetingMessage = document.getElementById('greetingMessage');
+            const initialInput = document.getElementById('initialInput');
+            const laxmiGif = document.getElementById('laxmiGif');
+
+            if (senderName) {
+                greetingMessage.innerHTML = `Happy Diwali! From ${senderName}`;
+                initialInput.style.display = 'block'; // Show input for receiver
+                laxmiGif.style.display = 'block'; // Ensure GIF is shown
+                createFireworksSequence(); // Trigger fireworks when a name is present
+            } else {
+                greetingMessage.innerHTML = 'Happy Diwali!';
+                initialInput.style.display = 'block'; // Show input for sender
+                laxmiGif.style.display = 'block'; // Ensure GIF is shown
+            }
+        });
+
+        function generateLink() {
+            const userName = document.getElementById('userName').value.trim(); // Trim whitespace
+            if (userName) {
+                const baseUrl = window.location.origin + window.location.pathname;
+                generatedShareLink = `${baseUrl}?from=${encodeURIComponent(userName)}`; // Store the link
+                
+                document.getElementById('shareLinkInput').value = generatedShareLink;
+                document.getElementById('shareLinkContainer').style.display = 'block';
+                document.getElementById('initialInput').style.display = 'none'; // Hide input after generating link
+                document.getElementById('greetingMessage').innerHTML = `Happy Diwali! From ${userName}`;
+                createFireworksSequence(); // Trigger fireworks when a name is present
+            } else {
+                alert('कृपया अपना शुभ नाम दर्ज करें!'); // More polite alert
+            }
+        }
+
+        function copyLink() {
+            const shareLinkInput = document.getElementById('shareLinkInput');
+            shareLinkInput.select();
+            shareLinkInput.setSelectionRange(0, 99999); // For mobile devices
+
+            navigator.clipboard.writeText(shareLinkInput.value)
+                .then(() => {
+                    alert('शुभकामना लिंक कॉपी हो गया है!'); // Updated alert
+                })
+                .catch(err => {
+                    console.error('लिंक कॉपी करने में त्रुटि: ', err);
+                    alert('लिंक कॉपी करने में विफल रहा. कृपया मैन्युअल रूप से कॉपी करें।');
+                });
+        }
+
+        function shareOnWhatsApp() {
+            if (generatedShareLink) {
+                const userName = document.getElementById('userName').value.trim();
+                const message = `आपको और आपके परिवार को दिवाली की हार्दिक शुभकामनाएँ! ✨ ${userName} की ओर से एक खास दिवाली संदेश देखने के लिए इस लिंक पर क्लिक करें: ${generatedShareLink}`;
+                
+                window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank');
+            } else {
+                alert('कृपया पहले शुभकामना लिंक बनाएं!'); // Updated alert
+            }
+        }
+
+        // --- Animated Fireworks Logic (unchanged functionality, added more colors) ---
+        function createSingleFirework(left, delay) {
+            const launcher = document.createElement('div');
+            launcher.classList.add('firework-launcher');
+            launcher.style.left = `${left}vw`;
+            launcher.style.animationDelay = `${delay}s`;
+            document.body.appendChild(launcher);
+
+            launcher.addEventListener('animationend', () => {
+                launcher.remove();
+
+                const explosion = document.createElement('div');
+                explosion.classList.add('firework-explosion');
+                explosion.style.left = `${left}vw`;
+                explosion.style.top = `${Math.random() * 50 + 10}vh`; // Explode higher up
+                
+                const randomColor = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+                explosion.style.background = `radial-gradient(white, ${randomColor}, transparent 80%)`;
+
+                document.body.appendChild(explosion);
+
+                explosion.addEventListener('animationend', () => {
+                    explosion.remove();
+                });
+            });
+        }
+
+        function createFireworksSequence() {
+            const numFireworks = 8;
+            for (let i = 0; i < numFireworks; i++) {
+                const randomLeft = Math.random() * 90 + 5;
+                const randomDelay = i * 0.7 + Math.random() * 0.5;
+                createSingleFirework(randomLeft, randomDelay);
+            }
+        }
+    </script>
+</body>
+</html>
